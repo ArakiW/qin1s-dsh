@@ -1,0 +1,336 @@
+{
+  "file": "XiaoAi.odex",
+  "file_size": 3263280,
+  "sha1_file": "43242275a1cb3be98dd106ebff2b82f62b120230",
+  "md5_file": "7915f4dd896aae7b0ca84e9b7cd41326",
+  "odex_header": {
+    "magic": "dey\n036\u0000",
+    "dexOffset": 40,
+    "dexLength": 2896916,
+    "depsOffset": 2896960,
+    "depsLength": 1012,
+    "optOffset": 2897976,
+    "optLength": 365304,
+    "flags": 0,
+    "checksum": "0x760316c9",
+    "checksum_file_offset": 36
+  },
+  "dex_header": {
+    "magic": "dex\n035\u0000",
+    "file_size_field": 2896916,
+    "header_size": 112,
+    "endian_tag": "0x12345678",
+    "map_off": 2896696,
+    "string_ids_size": 26076,
+    "string_ids_off": 112,
+    "type_ids_size": 3255,
+    "proto_ids_size": 5302,
+    "field_ids_size": 13232,
+    "method_ids_size": 22737,
+    "class_defs_size": 2334,
+    "data_off": 543500,
+    "data_size": 2353416
+  },
+  "dex_count": 1,
+  "checksums": {
+    "dex_checksum_stored": "0x8f43072d",
+    "dex_checksum_calc": "0x8f43072d",
+    "dex_checksum_ok": true,
+    "dex_signature_stored": "aa32bb28c299a8d699e040a6354ca3a6d9c2b5a7",
+    "dex_signature_calc": "a569c3124d63cbcb521e0f2e8d3867f3f26d260b",
+    "dex_signature_ok": false,
+    "odh_checksum_stored": "0x760316c9",
+    "odh_checksum_calc": "0x760316c9",
+    "odh_checksum_ok": true
+  },
+  "checksum_algorithms": {
+    "dex_checksum": {
+      "offset_in_dex": 8,
+      "file_offset": 48,
+      "algorithm": "adler32(dex[12:dexLength])",
+      "verified": true
+    },
+    "dex_signature": {
+      "offset_in_dex": 12,
+      "file_offset": 52,
+      "algorithm": "sha1(dex[32:dexLength])",
+      "verified": false,
+      "note": "AOSP 4.4 DexPrepare.cpp updateChecksum() rewrites the adler32 only and explicitly leaves the SHA-1 signature alone, so a stale signature inside an odex is expected."
+    },
+    "odex_header_checksum": {
+      "file_offset": 36,
+      "algorithm": "adler32(file[depsOffset : optOffset+optLength])",
+      "verified": true,
+      "note": "covers deps+opt only; the embedded dex region is NOT covered, so patching the dex does not change it."
+    },
+    "deps_blob": {
+      "file_offset": 2896960,
+      "length": 1012,
+      "contains_own_dex_checksum": false,
+      "note": "per entry: u4 nameLen, name[nameLen], 20-byte SHA-1 of a BOOT CLASSPATH dex.  No checksum of this app's own dex."
+    }
+  },
+  "deps": {
+    "header": {
+      "modWhen": "0x4d0352d7",
+      "crc": "0xd41b696e",
+      "dalvikBuild": "0x0000001b",
+      "numDeps": 17
+    },
+    "consumed_bytes": 1012,
+    "declared_bytes": 1012,
+    "entries": [
+      {
+        "name": "/system/framework/core.odex",
+        "name_len": 28,
+        "rel_off": 16,
+        "file_off": 2896976,
+        "sha1": "dfa2a45cd527c391d6d2c153c3edad437ae0ce33"
+      },
+      {
+        "name": "/system/framework/conscrypt.odex",
+        "name_len": 33,
+        "rel_off": 68,
+        "file_off": 2897028,
+        "sha1": "782901eadd19a2fdf4a0f3a6c9a925f6923a062c"
+      },
+      {
+        "name": "/system/framework/okhttp.odex",
+        "name_len": 30,
+        "rel_off": 125,
+        "file_off": 2897085,
+        "sha1": "30372c6bfffddac82b262ccd85bbbe00fe119a35"
+      },
+      {
+        "name": "/system/framework/core-junit.odex",
+        "name_len": 34,
+        "rel_off": 179,
+        "file_off": 2897139,
+        "sha1": "468e68afd635b716c77a1ade97e6ac906f995057"
+      },
+      {
+        "name": "/system/framework/bouncycastle.odex",
+        "name_len": 36,
+        "rel_off": 237,
+        "file_off": 2897197,
+        "sha1": "ea2920be8d253541b7d36e71ec9796eb72a90f35"
+      },
+      {
+        "name": "/system/framework/ext.odex",
+        "name_len": 27,
+        "rel_off": 297,
+        "file_off": 2897257,
+        "sha1": "65d2a8066071edff6d5c67eef0fac632cfef23b0"
+      },
+      {
+        "name": "/system/framework/framework.odex",
+        "name_len": 33,
+        "rel_off": 348,
+        "file_off": 2897308,
+        "sha1": "006f0cce98e692c7df673c3839994bdf323c107f"
+      },
+      {
+        "name": "/system/framework/framework2.odex",
+        "name_len": 34,
+        "rel_off": 405,
+        "file_off": 2897365,
+        "sha1": "b74c4e574a3a5ce01a048d0d1fc37101c896daa3"
+      },
+      {
+        "name": "/system/framework/telephony-common.odex",
+        "name_len": 40,
+        "rel_off": 463,
+        "file_off": 2897423,
+        "sha1": "432b733c3ce197a5fb018b8ff0c7a5fc0edc39fc"
+      },
+      {
+        "name": "/system/framework/voip-common.odex",
+        "name_len": 35,
+        "rel_off": 527,
+        "file_off": 2897487,
+        "sha1": "c4e5082b04e40b8a63f4fcb03c5e65c5b0ac632a"
+      },
+      {
+        "name": "/system/framework/mms-common.odex",
+        "name_len": 34,
+        "rel_off": 586,
+        "file_off": 2897546,
+        "sha1": "d33aa3e37b20f906bf6aafe75ea9d0abd4c129fa"
+      },
+      {
+        "name": "/system/framework/android.policy.odex",
+        "name_len": 38,
+        "rel_off": 644,
+        "file_off": 2897604,
+        "sha1": "d9a126078bd9e3dcf5d6fec23f8e5e64d86533fc"
+      },
+      {
+        "name": "/system/framework/services.odex",
+        "name_len": 32,
+        "rel_off": 706,
+        "file_off": 2897666,
+        "sha1": "bbc62e5ea9cc22cafbbc566aac0b9e3e84cb9bb7"
+      },
+      {
+        "name": "/system/framework/apache-xml.odex",
+        "name_len": 34,
+        "rel_off": 762,
+        "file_off": 2897722,
+        "sha1": "289e934d21ca9a5c99d6e52dd6024274cbebfdce"
+      },
+      {
+        "name": "/system/framework/webviewchromium.odex",
+        "name_len": 39,
+        "rel_off": 820,
+        "file_off": 2897780,
+        "sha1": "305231007434ca8041c8b954c733fcef131073d8"
+      },
+      {
+        "name": "/system/framework/radio_interactor_common.odex",
+        "name_len": 47,
+        "rel_off": 883,
+        "file_off": 2897843,
+        "sha1": "d8302c1b65209a5a565598af0e695dfd20b7418d"
+      },
+      {
+        "name": "/system/framework/ims-common.odex",
+        "name_len": 34,
+        "rel_off": 954,
+        "file_off": 2897914,
+        "sha1": "620ce10b821d5901dc5cb5925575cf4ac1c6da81"
+      }
+    ]
+  },
+  "opt_chunks": [
+    {
+      "type": "0x434c4b50",
+      "name": "CLKP (class lookup)",
+      "size": 98312,
+      "file_off": 2897976,
+      "rel_off": 0
+    },
+    {
+      "type": "0x524d4150",
+      "name": "RMAP (register maps)",
+      "size": 266964,
+      "file_off": 2996296,
+      "rel_off": 98320
+    },
+    {
+      "type": "0x41454e44",
+      "name": "AEND (end)",
+      "size": 0,
+      "file_off": 3263272,
+      "rel_off": 365296
+    }
+  ],
+  "string_pool": {
+    "count": 26076,
+    "referenced_by_const_string": 4407,
+    "unreferenced": 21669
+  },
+  "key_strings": {
+    "0000000000000000": {
+      "string_index": 588,
+      "data_file_off": 1994529,
+      "chars_file_off": 1994530,
+      "byte_len": 16,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "AES": {
+      "string_index": 868,
+      "data_file_off": 1999280,
+      "chars_file_off": 1999281,
+      "byte_len": 3,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "AES/CBC/PKCS5Padding": {
+      "string_index": 872,
+      "data_file_off": 1999326,
+      "chars_file_off": 1999327,
+      "byte_len": 20,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "XIAOAI_NLP": {
+      "string_index": 11567,
+      "data_file_off": 2328218,
+      "chars_file_off": 2328219,
+      "byte_len": 10,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "ai.duoqin.com": {
+      "string_index": 12537,
+      "data_file_off": 2354754,
+      "chars_file_off": 2354755,
+      "byte_len": 13,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "duoqin1221keapaw": {
+      "string_index": 14736,
+      "data_file_off": 2397887,
+      "chars_file_off": 2397888,
+      "byte_len": 16,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "http://": {
+      "string_index": 17466,
+      "data_file_off": 2448096,
+      "chars_file_off": 2448097,
+      "byte_len": 7,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "http://service.duoqin.com/location/ip": {
+      "string_index": 17469,
+      "data_file_off": 2448216,
+      "chars_file_off": 2448217,
+      "byte_len": 37,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "http://service.duoqin.com/resource/url?cp=": {
+      "string_index": 17470,
+      "data_file_off": 2448255,
+      "chars_file_off": 2448256,
+      "byte_len": 42,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "http://service.duoqin.com/rest/loadMore?sid=": {
+      "string_index": 17471,
+      "data_file_off": 2448299,
+      "chars_file_off": 2448300,
+      "byte_len": 44,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    },
+    "http://service.duoqin.com/rest/track?did=": {
+      "string_index": 17472,
+      "data_file_off": 2448345,
+      "chars_file_off": 2448346,
+      "byte_len": 41,
+      "prefix_bytes": 1,
+      "referenced_by_const_string": true
+    }
+  },
+  "socket_connect": {
+    "host_string_index": 12537,
+    "host_chars_file_off": 2354755,
+    "port_literals": [
+      {
+        "value": 31940,
+        "literal_file_off": 1213278,
+        "insn_file_off": 1213276,
+        "code_off": 1213156,
+        "class": "Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;",
+        "sig": "Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->a"
+      }
+    ]
+  }
+}

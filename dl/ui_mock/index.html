@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>多亲 Qin 1s 聊天客户端 界面设计稿</title>
+<style>
+:root{
+  --bg:#0A0D12; --card:#11151C; --raise:#181D26; --line:#222834;
+  --t1:#E6EAF2; --t2:#8A93A3; --t3:#5C6577; --acc:#4D6BFE; --page:#07090D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page)}
+body{
+  font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  color:var(--t1);-webkit-font-smoothing:antialiased;
+}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.04em}
+
+/* ================= the design sheet ================= */
+.sheet{width:1128px;padding:44px 48px 48px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.head h1{font-size:18px;font-weight:600;letter-spacing:.01em;line-height:22px}
+.head .meta{font-size:9.5px;color:var(--t3);line-height:13px;margin-top:4px}
+.head .right{text-align:right}
+.grid{display:grid;grid-template-columns:repeat(4,240px);gap:32px 24px}
+.cell{display:flex;flex-direction:column;gap:9px}
+.frame{position:relative;width:240px;height:320px;background:var(--bg);overflow:hidden;box-shadow:inset 0 0 0 1px #2A3140}
+.screen{position:absolute;left:0;top:0;width:320px;height:427px;zoom:.75}
+.cap{font-size:11px;color:var(--t2);letter-spacing:.02em;line-height:14px}
+
+/* ================= device chrome ================= */
+.sysbar{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 7px 0 8px;background:#080A0E;color:var(--t3)}
+.sysbar svg{display:block}
+.sb-r{display:flex;align-items:center;gap:4px}
+.sb-batt{width:9px;height:5px;border:1px solid #5C6577;position:relative}
+.sb-batt::after{content:"";position:absolute;inset:1px;background:#5C6577}
+.sb-batt::before{content:"";position:absolute;right:-2px;top:1px;width:1px;height:3px;background:#5C6577}
+.sb-t{font-size:7.5px;color:var(--t3);letter-spacing:.02em}
+
+/* ================= the app (authored in dp) ================= */
+.app{width:320px;height:394.67px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+/* top bar: identity on the left, one compact status strip on the right */
+.hdr{display:flex;align-items:center;gap:6px;padding:4px 7px 4px 8px;background:var(--card);border-bottom:1px solid var(--line);height:32px;flex:none}
+.tick{width:3px;height:11px;background:var(--acc);flex:none}
+.tick.off{background:var(--t3)}
+.appname{font-size:13px;font-weight:600;letter-spacing:.02em;line-height:15px}
+.state{font-size:9px;color:var(--t2);line-height:12px}
+.sp{flex:1}
+.seg{display:flex;align-items:stretch;height:24px;border:1px solid var(--line);border-radius:8px;background:var(--raise);overflow:hidden;flex:none}
+.seg-i{display:flex;align-items:center;gap:3px;padding:0 7px;font-size:9px;color:var(--t2);line-height:12px;position:relative}
+.seg-i+.seg-i{border-left:1px solid var(--line)}
+.seg-i .mini{width:2px;height:8px;background:var(--acc);flex:none}
+
+/* token gauge */
+.gauge{display:flex;align-items:baseline;gap:4px;padding:3px 9px 4px;background:var(--card);border-bottom:1px solid var(--line);height:24px;flex:none}
+.gauge .lb{font-size:8px;color:var(--t3);letter-spacing:.1em}
+.gauge .v{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:12px;color:var(--t1);letter-spacing:.02em}
+.gauge .sep{font-size:9px;color:var(--t3)}
+.gauge .r{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:9px;color:var(--t2);letter-spacing:.03em}
+
+/* demoted shortcut hint */
+.hint{padding:3px 9px 3px;font-size:8px;color:var(--t3);letter-spacing:.01em;white-space:nowrap;overflow:hidden;flex:none;line-height:10px}
+
+/* conversation */
+.chat{flex:1;padding:7px 7px 4px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.msg{border-radius:12px;padding:7px 9px;font-size:10.5px;line-height:15px}
+.msg.u{align-self:flex-end;max-width:84%;background:var(--acc);color:#FFFFFF}
+.msg.b{align-self:flex-start;max-width:95%;background:var(--card);border:1px solid var(--line);color:var(--t1)}
+.cursor{display:inline-block;width:5px;height:10px;background:var(--acc);vertical-align:-1px;margin-left:2px}
+.bfoot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:5px;border-top:1px solid var(--line);font-size:8px;color:var(--t3)}
+.bfoot .live{color:var(--acc)}
+.errhead{display:flex;align-items:center;gap:5px;font-weight:600;font-size:10.5px}
+.errmono{font-size:8.5px;line-height:13px;color:var(--t2);margin-top:5px}
+.retry{display:inline-flex;align-items:center;height:20px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--raise);font-size:9px;color:var(--t1);margin-top:7px}
+
+/* empty state */
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px}
+.glyph{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.empty h2{font-size:12.5px;font-weight:600;line-height:16px}
+.empty p{font-size:9.5px;color:var(--t2);line-height:13px;margin-top:4px}
+.sugg{margin-top:13px;width:100%;max-width:210px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 9px;display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--t2);line-height:13px}
+.sugg .arw{color:var(--acc);font-size:11px;line-height:12px}
+.endpoint{margin-top:12px;font-size:8px;color:var(--t3);line-height:11px}
+
+/* progress / status strip */
+.prog{display:flex;align-items:center;gap:6px;padding:0 9px 5px;flex:none}
+.track{flex:1;height:2px;background:#1A2130;overflow:hidden}
+.fill{height:2px;background:var(--acc);width:46%}
+.pstat{font-size:8px;color:var(--t3);letter-spacing:.03em;flex:none}
+.pstat.live{color:var(--acc)}
+
+/* input row */
+.bar{background:var(--card);border-top:1px solid var(--line);padding:5px 7px;display:flex;align-items:center;gap:6px;height:38px;flex:none}
+.field{flex:1;height:28px;border-radius:999px;background:var(--raise);border:1px solid var(--line);display:flex;align-items:center;padding:0 10px;font-size:10px;color:var(--t3);overflow:hidden;white-space:nowrap}
+.ib{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--raise);display:flex;align-items:center;justify-content:center;flex:none;color:var(--t2)}
+.ib.send{background:var(--acc);border-color:var(--acc);color:#FFFFFF}
+
+/* bottom bar: menu / cancel */
+.botbar{display:flex;height:24px;background:var(--card);border-top:1px solid var(--line);flex:none}
+.bcell{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:9.5px;color:var(--t2);position:relative}
+.bcell+.bcell{border-left:1px solid var(--line)}
+.bcell.on{color:var(--acc);background:rgba(77,107,254,.08)}
+.bcell.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--acc)}
+
+/* key menu */
+.ghost{position:absolute;left:0;right:0;top:0;bottom:0;opacity:.24}
+.dim{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(7,9,13,.74)}
+.card{position:absolute;left:11px;right:11px;top:38px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-bottom:1px solid var(--line)}
+.shead .t{font-size:11px;font-weight:600}
+.mi{height:20px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:10px;color:var(--t1);position:relative}
+.mi+.mi{border-top:1px solid #1A2130}
+.mi .v{font-size:8.5px;color:var(--t2)}
+.mi.sel{background:rgba(77,107,254,.09);color:var(--acc)}
+.mi.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--acc)}
+.mfoot{border-top:1px solid var(--line);padding:5px 10px;text-align:center;font-size:8.5px;color:var(--t3);line-height:12px}
+
+/* panel header */
+.hdr2{height:26px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 9px;flex:none}
+.ttl{font-size:12px;font-weight:600;line-height:14px}
+.ttlrow{display:flex;align-items:center;gap:4px}
+.grow{flex:1;overflow:hidden}
+.srow{padding:8px 10px;border-bottom:1px solid var(--line)}
+.r1{font-size:11px;color:var(--t1);line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r2{display:flex;align-items:center;justify-content:space-between;margin-top:3px;gap:8px}
+.r2 .l{font-size:8.5px;color:var(--t2);white-space:nowrap}
+.r2 .r{font-size:8.5px;color:var(--t3);white-space:nowrap}
+.blk{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px}
+.blk h2{font-size:12.5px;font-weight:600;line-height:16px;margin-top:13px}
+.blk p{font-size:9.5px;color:var(--t2);line-height:13px;margin-top:4px;text-align:center}
+.tipbar{background:var(--card);border-top:1px solid var(--line);height:24px;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:var(--t3);flex:none}
+
+/* goal */
+.gnew{padding:9px;border-bottom:1px solid var(--line);background:var(--bg);flex:none}
+.lbl{font-size:9px;color:var(--t3);line-height:12px;margin-bottom:6px}
+.fsm{height:24px;border-radius:999px;background:var(--raise);border:1px solid var(--line);display:flex;align-items:center;padding:0 9px;font-size:9.5px;color:var(--t3);margin-bottom:6px;white-space:nowrap;overflow:hidden}
+.btnfull{height:24px;border-radius:999px;background:var(--raise);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--t1)}
+.grow .srow{position:relative}
+.grow .srow.act::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--acc)}
+.g1{display:flex;align-items:center;gap:7px;font-size:8.5px;color:var(--t2);line-height:12px}
+.g1 .st{color:var(--acc)}
+.g1 .st.done{color:var(--t2)}
+.g2{font-size:10.5px;line-height:14px;color:var(--t1);margin-top:3px}
+
+/* goal detail */
+.detail{flex:1;padding:9px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.obj{font-size:11px;line-height:15px;color:var(--t1)}
+.cbox{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:7px 9px;font-size:9.5px;line-height:13px;color:var(--t2)}
+.log{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 8px;font-size:8.5px;line-height:13px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.log .ts{color:var(--t3)}
+.log .m{color:var(--t2)}
+.log .m.live{color:var(--acc)}
+.acts{display:flex;gap:6px;padding:0 9px 9px;flex:none}
+.acts .btn{flex:1;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--raise);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--t1)}
+.acts .btn.del{color:var(--t2)}
+</style>
+</head>
+<body>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5"/><path d="M6 11l6-6 6 6"/></symbol>
+  <symbol id="ic-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4L22 20H2z"/><path d="M12 10v4"/><path d="M12 17.4v.6"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h9"/></symbol>
+  <symbol id="ic-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></symbol>
+</svg>
+
+<div class="sheet">
+  <div class="head">
+    <div>
+      <h1>多亲 Qin 1s 聊天客户端 界面设计稿</h1>
+      <div class="meta mono">320 × 427 dp（含 32 dp 系统状态栏）　240 × 320 px　ldpi　强调色 #4D6BFE</div>
+    </div>
+    <div class="right meta mono">等宽数字　圆角 12 / 8 / 全圆角</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ============ 1 聊天 · 空态 ============ -->
+    <div class="cell">
+      <div class="frame"><div class="screen">
+        <div class="sysbar">
+          <svg width="9" height="9"><use href="#ic-plug"/></svg>
+          <div class="sb-r"><span class="sb-batt"></span><span class="sb-t mono">11:57</span></div>
+        </div>
+        <div class="app">
+          <div class="hdr">
+            <span class="tick"></span><span class="appname">DSH</span><span class="state">就绪</span>
+            <span class="sp"></span>
+            <div class="seg">
+              <span class="seg-i mono">M3.1</span>
+              <span class="seg-i"><span class="mini"></span>联网</span>
+              <span class="seg-i">重启服务</span>
+            </div>
+          </div>
+          <div class="gauge">
+            <span class="lb">token</span><span class="v">12,480</span><span class="sep">·</span><span class="r">24 轮</span>
+          </div>
+          <div class="hint mono">1 后端　4 联网　5 打字　6 菜单　对焦 收键盘</div>
+          <div class="empty">
+            <div class="glyph">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D6BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+            <h2>还没有对话</h2>
+            <p>输入问题，或按住麦克风说话</p>
+            <div class="sugg"><span class="arw">›</span><span>解释一下这台机器的启动日志</span></div>
+            <div class="endpoint mono">守护进程 127.0.0.1:8080</div>
+          </div>
+          <div class="prog">
+            <div class="track"></div>
+            <span class="pstat">等待输入</span>
+          </div>
+          <div class="bar">
+            <div class="field">输入或说话</div>
+            <div class="ib"><svg width="13" height="13"><use href="#ic-mic"/></svg></div>
+            <div class="ib send"><svg width="13" height="13"><use href="#ic-send"/></svg></div>
+          </div>
+          <div class="botbar">
+            <div class="bcell on"><svg width="10" height="10"><use href="#ic-menu"/></svg>菜单</div>
+            <div class="bcell"><svg width="10" height="10"><use href="#ic-x"/></svg>取消</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">聊天 · 空态</div>
+    </div>
+
+    <!-- ============ 2 聊天 · 流式中 ============ -->
+    <div class="cell">
+      <div class="frame"><div class="screen">
+        <div class="sysbar">
+          <svg width="9" height="9"><use href="#ic-plug"/></svg>
+          <div class="sb-r"><span class="sb-batt"></span><span class="sb-t mono">11:57</span></div>
+        </div>
+        <div class="app">
+          <div class="hdr">
+            <span class="tick"></span><span class="appname">DSH</span><span class="state">就绪</span>
+            <span class="sp"></span>
+            <div class="seg">
+              <span class="seg-i mono">M3.1</span>
+              <span class="seg-i"><span class="mini"></span>联网</span>
+              <span class="seg-i">重启服务</span>
+            </div>
+          </div>
+          <div class="gauge">
+            <span class="lb">token</span><span class="v">12,480</span><span class="sep">·</span><span class="r">24 轮</span>
+          </div>
+          <div class="hint mono">1 后端　4 联网　5 打字　6 菜单　对焦 收键盘</div>
+          <div class="chat">
+            <div class="msg u">这台机器的 ADB 授权为什么反复断开</div>
+            <div class="msg b">
+              先看 USB 层。现在枚举到的是 Fastboot 模式下的 900E 设备，所以 adb 只会报 no devices。授权反复断开，多半是设备在两个模式之间跳<span class="cursor"></span>
+              <div class="bfoot"><span class="mono">M3.1</span><span class="mono">58 字</span></div>
+            </div>
+          </div>
+          <div class="prog">
+            <div class="track"><div class="fill"></div></div>
+            <span class="pstat live">生成中</span>
+          </div>
+          <div class="bar">
+            <div class="field">输入或说话</div>
+            <div class="ib"><svg width="13" height="13"><use href="#ic-mic"/></svg></div>
+            <div class="ib send"><svg width="13" height="13"><use href="#ic-send"/></svg></div>
+          </div>
+          <div class="botbar">
+            <div class="bcell on"><svg width="10" height="10"><use href="#ic-menu"/></svg>菜单</div>
+            <div class="bcell"><svg width="10" height="10"><use href="#ic-x"/></svg>取消</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">聊天 · 流式中</div>
+    </div>
+
+    <!-- ============ 3 聊天 · 错误态 ============ -->
+    <div class="cell">
+      <div class="frame"><div class="screen">
+        <div class="sysbar">
+          <svg width="9" height="9"><use href="#ic-plug"/></svg>
+          <div class="sb-r"><span class="sb-batt"></span><span class="sb-t mono">11:57</span></div>
+        </div>
+        <div class="app">
+          <div class="hdr">
+            <span class="tick off"></span><span class="appname">DSH</span><span class="state">未运行</span>
+            <span class="sp"></span>
+            <div class="seg">
+              <span class="seg-i mono">M3.1</span>
+              <span class="seg-i"><span class="mini"></span>联网</span>
+              <span class="seg-i">重启服务</span>
+            </div>
+          </div>
+          <div class="gauge">
+            <span class="lb">token</span><span class="v">0</span><span class="sep">·</span><span class="r">0 轮</span>
+          </div>
+          <div class="hint mono">1 后端　4 联网　5 打字　6 菜单　对焦 收键盘</div>
+          <div class="chat">
+            <div class="msg u">连一下设备，看看 adb 能不能看到</div>
+            <div class="msg b">
+              <div class="errhead"><svg width="12" height="12"><use href="#ic-warn"/></svg><span>连接失败</span></div>
+              <div class="errmono mono">POST /chat　127.0.0.1:8080<br>ECONNRESET　守护进程没有响应</div>
+              <div class="retry">重试</div>
+            </div>
+          </div>
+          <div class="prog">
+            <div class="track"></div>
+            <span class="pstat">连接失败</span>
+          </div>
+          <div class="bar">
+            <div class="field">输入或说话</div>
+            <div class="ib"><svg width="13" height="13"><use href="#ic-mic"/></svg></div>
+            <div class="ib send"><svg width="13" height="13"><use href="#ic-send"/></svg></div>
+          </div>
+          <div class="botbar">
+            <div class="bcell on"><svg width="10" height="10"><use href="#ic-menu"/></svg>菜单</div>
+            <div class="bcell"><svg width="10" height="10"><use href="#ic-x"/></svg>取消</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">聊天 · 错误态</div>
+    </div>
+
+    <!-- ============ 4 按键菜单 ============ -->
+    <div class="cell">
+      <div class="frame"><div class="screen">
+        <div class="sysbar">
+          <svg width="9" height="9"><use href="#ic-plug"/></svg>
+          <div class="sb-r"><span class="sb-batt"></span><span class="sb-t mono">11:57</span></div>
+        </div>
+        <div class="app">
+          <div class="ghost">
+            <div class="hdr">
+              <span class="tick"></span><span class="appname">DSH</span><span class="state">就绪</span>
+            </div>
+            <div style="padding:9px 7px 0">
+              <div class="msg u" style="max-width:84%">这台机器的 ADB 授权为什么反复断开</div>
+              <div class="msg b">先看 USB 层。现在枚举到的是 Fastboot 模式下的 900E 设备</div>
+            </div>
+          </div>
+          <div class="dim"></div>
+          <div class="card">
+            <div class="shead"><span class="t">DSH 菜单</span><span class="mono" style="font-size:8.5px;color:var(--t3)">MENU 键</span></div>
+            <div class="mi"><span>本条来源</span></div>
+            <div class="mi"><span>切换后端</span><span class="v mono">M3.1</span></div>
+            <div class="mi"><span>切换联网搜索</span><span class="v">已开</span></div>
+            <div class="mi"><span>重启服务</span></div>
+            <div class="mi"><span>按键说明</span></div>
+            <div class="mi"><span>朗读最新回答</span></div>
+            <div class="mi"><span>本地问题定位</span><span class="v">已开</span></div>
+            <div class="mi"><span>答完自动朗读</span><span class="v">开</span></div>
+            <div class="mi"><span>启动即录音</span><span class="v">关</span></div>
+            <div class="mi sel"><span>思考强度</span><span class="v">中 medium</span></div>
+            <div class="mi"><span>对话记录</span><span class="v mono">12</span></div>
+            <div class="mi"><span>Token 用量</span><span class="v mono">12,480</span></div>
+            <div class="mi"><span>Goal 目标</span><span class="v mono">2</span></div>
+            <div class="mfoot mono">方向键选择　OK 确认　返回关闭</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">按键菜单</div>
+    </div>
+
+    <!-- ============ 5 对话记录 ============ -->
+    <div class="cell">
+      <div class="frame"><div class="screen">
+        <div class="sysbar">
+          <svg width="9" height="9"><use href="#ic-plug"/></svg>
+          <div class="sb-r"><span class="sb-batt"></span><span class="sb-t mono">11:57</span></div>
+        </div>
+        <div class="app">
+          <div class="hdr2"><span class="ttl">对话记录</span><span class="mono" style="font-size:8.5px;color:var(--t3)">共 12 段</span></div>
+          <div class="grow">
+            <div class="srow"><div class="r1">这台机器的 ADB 授权为什么反复断开</div><div class="r2"><span class="l mono">3,410 tok · 12 轮</span><span class="r mono">12 分钟前</span></div></div>
+            <div class="srow"><div class="r1">这段固件的启动日志里有报错</div><div class="r2"><span class="l mono">1,860 tok · 6 轮</span><span class="r mono">1 小时前</span></div></div>
+            <div class="srow"><div class="r1">对比一下两种写法的差别</div><div class="r2"><span class="l mono">820 tok · 3 轮</span><span class="r mono">3 小时前</span></div></div>
+            <div class="srow"><div class="r1">中文语音识别有底噪</div><div class="r2"><span class="l mono">2,240 tok · 9 轮</span><span class="r mono">昨天</span></div></div>
+            <div class="srow"><div class="r1">把这段 JSON 改成表格</div><div class="r2"><span class="l mono">640 tok · 2 轮</span><span class="r mono">昨天</span></div></div>
+            <div class="srow"><div class="r1">多亲的实体按键怎么用</div><div class="r2"><span class="l mono">1,120 tok · 4 轮</span><span class="r mono">3 天前</span></div></div>
+            <div class="srow"><div class="r1">本地服务重启后没起来</div><div class="r2"><span class="l mono">4,050 tok · 15 轮</span><span class="r mono">3 天前</span></div></div>
+            <div class="srow"><div class="r1">录音文件太大怎么办</div><div class="r2"><span class="l mono">980 tok · 4 轮</span><span class="r mono">5 天前</span></div></div>
+            <div class="srow"><div class="r1">给这台机器写一个开机自启脚本</div><div class="r2"><span class="l mono">5,300 tok · 21 轮</span><span class="r mono">6 天前</span></div></div>
+            <div class="srow"><div class="r1">把最近几天的会话合并一下</div><div class="r2"><span class="l mono">1,940 tok · 8 轮</span><span class="r mono">8 天前</span></div></div>
+          </div>
+          <div class="tipbar mono">点按打开　长按删除</div>
+        </div>
+      </div></div>
+      <div class="cap">对话记录</div>
+    </div>
+
+    <!-- ============ 6 Goal 目标 ============ -->
+    <div class="cell">
+      <div class="frame"><div class="screen">
+        <div class="sysbar">
+          <svg width="9" height="9"><use href="#ic-plug"/></svg>
+          <div class="sb-r"><span class="sb-batt"></span><span class="sb-t mono">11:57</span></div>
+        </div>
+        <div class="app">
+          <div class="hdr2"><span class="ttl">Goal 目标</span><span class="mono" style="font-size:8.5px;color:var(--t3)">2 个</span></div>
+          <div class="gnew">
+            <div class="lbl">新建目标</div>
+            <div class="fsm">目标（要达到什么）</div>
+            <div class="fsm">验收标准（可空，交给模型判官）</div>
+            <div class="btnfull">创建</div>
+          </div>
+          <div class="lbl" style="padding:8px 10px 0;margin-bottom:0">目标列表</div>
+          <div class="grow">
+            <div class="srow act">
+              <div class="g1"><span class="st">进行中</span><span class="mono">第 3 轮</span><span class="mono">4,120 tok</span></div>
+              <div class="g2">把多亲 Qin 1s 的 USB 授权流程自动化，脚本一次跑通</div>
+            </div>
+            <div class="srow">
+              <div class="g1"><span class="st done">已暂停</span><span class="mono">第 1 轮</span><span class="mono">620 tok</span></div>
+              <div class="g2">给这台机器找一个省电的后台策略</div>
+            </div>
+            <div class="srow">
+              <div class="g1"><span class="st done">已完成</span><span class="mono">第 6 轮</span><span class="mono">9,840 tok</span></div>
+              <div class="g2">整理录音模块的降噪参数，给出一组能用的值</div>
+            </div>
+            <div class="srow">
+              <div class="g1"><span class="st done">已完成</span><span class="mono">第 2 轮</span><span class="mono">2,760 tok</span></div>
+              <div class="g2">把对话记录里的旧会话清掉</div>
+            </div>
+          </div>
+          <div class="tipbar mono">目标在守护进程里后台运行</div>
+        </div>
+      </div></div>
+      <div class="cap">Goal 目标</div>
+    </div>
+
+    <!-- ============ 7 Goal 目标 · 详情 ============ -->
+    <div class="cell">
+      <div class="frame"><div class="screen">
+        <div class="sysbar">
+          <svg width="9" height="9"><use href="#ic-plug"/></svg>
+          <div class="sb-r"><span class="sb-batt"></span><span class="sb-t mono">11:57</span></div>
+        </div>
+        <div class="app">
+          <div class="hdr2">
+            <span class="ttlrow">
+              <span style="display:flex;align-items:center;justify-content:center;width:12px;height:12px;color:var(--t1)"><svg width="11" height="11"><use href="#ic-back"/></svg></span>
+              <span class="ttl">目标详情</span>
+            </span>
+            <span class="mono" style="font-size:8.5px;color:var(--t3)">g-7f2a</span>
+          </div>
+          <div class="detail">
+            <div class="g1"><span class="st">进行中</span><span class="mono">第 3 轮</span><span class="mono">4,120 tok</span></div>
+            <div class="obj">把多亲 Qin 1s 的 USB 授权流程自动化，脚本一次跑通</div>
+            <div>
+              <div class="lbl" style="margin-bottom:5px">验收标准</div>
+              <div class="cbox">adb devices 能稳定列出一台设备，脚本退出码为 0</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+              <div class="lbl" style="margin-bottom:5px">运行日志</div>
+              <div class="log mono">
+              <div><span class="ts">09:12:04</span> <span class="m">第 3 轮开始</span></div>
+              <div><span class="ts">09:12:31</span> <span class="m">执行 adb devices</span></div>
+              <div><span class="ts">09:12:31</span> <span class="m">error: no devices found</span></div>
+              <div><span class="ts">09:12:48</span> <span class="m">重新绑定 USB 授权</span></div>
+              <div><span class="ts">09:13:10</span> <span class="m">写入 usb_auth.sh</span></div>
+              <div><span class="ts">09:13:26</span> <span class="m live">等待设备重新枚举</span><span class="cursor" style="height:8px"></span></div>
+            </div>
+          </div>
+          </div>
+          <div class="acts">
+            <div class="btn">停止</div>
+            <div class="btn">继续</div>
+            <div class="btn del">删除</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">Goal 目标 · 详情</div>
+    </div>
+
+    <!-- ============ 8 对话记录 · 空态 ============ -->
+    <div class="cell">
+      <div class="frame"><div class="screen">
+        <div class="sysbar">
+          <svg width="9" height="9"><use href="#ic-plug"/></svg>
+          <div class="sb-r"><span class="sb-batt"></span><span class="sb-t mono">11:57</span></div>
+        </div>
+        <div class="app">
+          <div class="hdr2"><span class="ttl">对话记录</span><span class="mono" style="font-size:8.5px;color:var(--t3)">共 0 段</span></div>
+          <div class="blk">
+            <div class="glyph">
+              <svg width="16" height="16" color="#5C6577"><use href="#ic-list"/></svg>
+            </div>
+            <h2>还没有对话记录</h2>
+            <p>在聊天里发过的对话会出现在这里</p>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">对话记录 · 空态</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

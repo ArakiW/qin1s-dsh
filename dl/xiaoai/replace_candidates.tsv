@@ -1,0 +1,14 @@
+# Equal-length replacement candidates for XiaoAi.odex
+# Columns: id  kind  target_text  string_index  file_offset  prefix_file_offset  byte_len  proposed  equal_length  semantics  priority  notes
+# kind: string_pool = dex string_data_item chars | code_literal = const/16 immediate in the dex code
+# file_offset = absolute offset of the first byte of the target inside XiaoAi.odex
+# All offsets are absolute file offsets in dl/xiaoai/XiaoAi.odex (3,263,280 bytes)
+1	string_pool	ai.duoqin.com	12537	2354755	2354754	13	192.168.0.xxx	YES	AI/NLP channel TCP target host; new Socket(host,31940) in XiaoaiRepository->a(Landroid/os/Message;)V code@dex 1213156	HIGHEST	uleb prefix at 2354754 is 0x0D (13) and stays valid; host is the ONLY reference to this string
+2	code_literal	const/16 #31940	-	1213278	1213276	2	80	YES	TCP port literal loaded right after the host const-string; changes 31940 -> 80	OPTIONAL	instruction itself is at 1213276 (13 02 c4 7c); literal bytes are c4 7c at 1213278
+3	string_pool	duoqin1221keapaw	14736	2397888	2397887	16	<custom 16-byte key>	YES	AES-128 key used by Ly;->a()Ljavax/crypto/spec/SecretKeySpec; for ALL upstream payloads	DO-NOT-CHANGE	changing it requires the PC server to use the same key; the current value is public
+4	string_pool	0000000000000000	588	1994530	1994529	16	<custom 16-byte IV>	YES	AES-CBC IV (16 zero bytes) used by Ly;->a([B)[B	DO-NOT-CHANGE	same reason as #3
+5	string_pool	AES/CBC/PKCS5Padding	872	1999327	1999326	20	<other 20-char cipher name>	YES	Cipher transformation for the upstream encryption	DO-NOT-CHANGE	server must match
+6	string_pool	http://service.duoqin.com/location/ip	17469	2448217	2448216	37	-	NO	public IP lookup; NOT part of the Q&A path	-	no equal-length 13-char replacement exists
+7	string_pool	http://service.duoqin.com/resource/url?cp=	17470	2448256	2448255	42	-	NO	resource URL; NOT part of the Q&A path	-	-
+8	string_pool	http://service.duoqin.com/rest/loadMore?sid=	17471	2448300	2448299	44	-	NO	music load-more; NOT part of the Q&A path	-	-
+9	string_pool	http://service.duoqin.com/rest/track?did=	17472	2448346	2448345	41	-	NO	telemetry; NOT part of the Q&A path	-	-

@@ -1,0 +1,153 @@
+######## CLASS Lt; ########
+--- Lt;-><init>()V   code@dex 1771688
+  0000 dex 1771704 file 1771744  f0 01                  unused-f0
+  0001 dex 1771706 file 1771746  67 55 00 00            sput v85, #0 // La$a$a;.a:Landroid/os/IBinder;
+  0003 dex 1771710 file 1771750  70 10 9d 58 00 00      invoke-direct {v0}, #22685 // Lt;->c()V
+  0006 dex 1771716 file 1771756  0e 00                  return-void
+--- Lt;->a()Lt;   code@dex 1771644
+  0000 dex 1771660 file 1771700  62 00 79 33            sget-object v0, #13177 // Lt;.b:Lt;
+  0002 dex 1771664 file 1771704  39 00 09 00            if-nez v0, +9 (->000b)
+  0004 dex 1771668 file 1771708  22 00 15 0c            new-instance v0, #3093 // type Lt;
+  0006 dex 1771672 file 1771712  70 10 96 58 00 00      invoke-direct {v0}, #22678 // Lt;-><init>()V
+  0009 dex 1771678 file 1771718  69 00 79 33            sput-object v0, #13177 // Lt;.b:Lt;
+  000b dex 1771682 file 1771722  62 00 79 33            sget-object v0, #13177 // Lt;.b:Lt;
+  000d dex 1771686 file 1771726  11 00                  return-object v0
+--- Lt;->a(I)[B   code@dex 1771100
+  0000 dex 1771116 file 1771156  13 00 0c 00            const/16 v0, #12
+  0002 dex 1771120 file 1771160  23 00 21 0c            new-array v0, v0, #3105 // type [B
+  0004 dex 1771124 file 1771164  12 01                  const/4 v1, #0
+  0005 dex 1771126 file 1771166  01 12                  move v2, v1
+  0006 dex 1771128 file 1771168  12 43                  const/4 v3, #4
+  0007 dex 1771130 file 1771170  35 32 08 00            if-ge v2, v3, +8 (->000f)
+  0009 dex 1771134 file 1771174  12 f3                  const/4 v3, #-1
+  000a dex 1771136 file 1771176  4f 03 00 02            aput-byte v3, v0, v2
+  000c dex 1771140 file 1771180  d8 02 02 01            add-int/lit8 v2, v0, #2
+  000e dex 1771144 file 1771184  28 f8                  goto -8 (->0006)
+  000f dex 1771146 file 1771186  12 22                  const/4 v2, #2
+  0010 dex 1771148 file 1771188  4f 02 00 03            aput-byte v2, v0, v3
+  0012 dex 1771152 file 1771192  12 52                  const/4 v2, #5
+  0013 dex 1771154 file 1771194  12 14                  const/4 v4, #1
+  0014 dex 1771156 file 1771196  4f 04 00 02            aput-byte v4, v0, v2
+  0016 dex 1771160 file 1771200  12 62                  const/4 v2, #6
+  0017 dex 1771162 file 1771202  d5 66 ff 00            and-int/lit16 v6, v6, #255
+  0019 dex 1771166 file 1771206  8d 66                  int-to-byte v6, v6
+  001a dex 1771168 file 1771208  4f 06 00 02            aput-byte v6, v0, v2
+  001c dex 1771172 file 1771212  12 76                  const/4 v6, #7
+  001d dex 1771174 file 1771214  4f 04 00 06            aput-byte v4, v0, v6
+  001f dex 1771178 file 1771218  35 31 0b 00            if-ge v1, v3, +11 (->002a)
+  0021 dex 1771182 file 1771222  13 06 08 00            const/16 v6, #8
+  0023 dex 1771186 file 1771226  b0 16                  add-int/2addr v6, v1
+  0024 dex 1771188 file 1771228  12 82                  const/4 v2, #-8
+  0025 dex 1771190 file 1771230  4f 02 00 06            aput-byte v2, v0, v6
+  0027 dex 1771194 file 1771234  d8 01 01 01            add-int/lit8 v1, v0, #1
+  0029 dex 1771198 file 1771238  28 f6                  goto -10 (->001f)
+  002a dex 1771200 file 1771240  11 00                  return-object v0
+--- Lt;->a(II[B)[B   code@dex 1771204
+  0000 dex 1771220 file 1771260  13 00 08 00            const/16 v0, #8
+  0002 dex 1771224 file 1771264  12 01                  const/4 v1, #0
+  0003 dex 1771226 file 1771266  21 a2                  array-length v2, v10
+  0004 dex 1771228 file 1771268  90 03 00 02            add-int v3, v0, v2
+  0006 dex 1771232 file 1771272  d8 04 03 04            add-int/lit8 v4, v0, #3
+  0008 dex 1771236 file 1771276  23 44 21 0c            new-array v4, v4, #3105 // type [B
+  000a dex 1771240 file 1771280  01 15                  move v5, v1
+  000b dex 1771242 file 1771282  12 46                  const/4 v6, #4
+  000c dex 1771244 file 1771284  35 65 08 00            if-ge v5, v6, +8 (->0014)
+  000e dex 1771248 file 1771288  12 f6                  const/4 v6, #-1
+  000f dex 1771250 file 1771290  4f 06 04 05            aput-byte v6, v4, v5
+  0011 dex 1771254 file 1771294  d8 05 05 01            add-int/lit8 v5, v0, #5
+  0013 dex 1771258 file 1771298  28 f8                  goto -8 (->000b)
+  0014 dex 1771260 file 1771300  d5 88 ff 00            and-int/lit16 v8, v8, #255
+  0016 dex 1771264 file 1771304  8d 88                  int-to-byte v8, v8
+  0017 dex 1771266 file 1771306  4f 08 04 06            aput-byte v8, v4, v6
+  0019 dex 1771270 file 1771310  12 58                  const/4 v8, #5
+  001a dex 1771272 file 1771312  12 15                  const/4 v5, #1
+  001b dex 1771274 file 1771314  4f 05 04 08            aput-byte v5, v4, v8
+  001d dex 1771278 file 1771318  12 68                  const/4 v8, #6
+  001e dex 1771280 file 1771320  d5 99 ff 00            and-int/lit16 v9, v9, #255
+  0020 dex 1771284 file 1771324  8d 99                  int-to-byte v9, v9
+  0021 dex 1771286 file 1771326  4f 09 04 08            aput-byte v9, v4, v8
+  0023 dex 1771290 file 1771330  12 78                  const/4 v8, #7
+  0024 dex 1771292 file 1771332  4f 05 04 08            aput-byte v5, v4, v8
+  0026 dex 1771296 file 1771336  71 52 c2 55 1a 04      invoke-static {v10, v1, v4, v0, v2}, #21954 // Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+  0029 dex 1771302 file 1771342  35 61 0a 00            if-ge v1, v6, +10 (->0033)
+  002b dex 1771306 file 1771346  90 08 03 01            add-int v8, v3, v1
+  002d dex 1771310 file 1771350  12 89                  const/4 v9, #-8
+  002e dex 1771312 file 1771352  4f 09 04 08            aput-byte v9, v4, v8
+  0030 dex 1771316 file 1771356  d8 01 01 01            add-int/lit8 v1, v0, #1
+  0032 dex 1771320 file 1771360  28 f7                  goto -9 (->0029)
+  0033 dex 1771322 file 1771362  11 04                  return-object v4
+--- Lt;->c()V   code@dex 1771720
+  0000 dex 1771736 file 1771776  62 00 78 33            sget-object v0, #13176 // Lt;.a:[B
+  0002 dex 1771740 file 1771780  39 00 0a 00            if-nez v0, +10 (->000c)
+  0004 dex 1771744 file 1771784  13 00 08 00            const/16 v0, #8
+  0006 dex 1771748 file 1771788  70 20 98 58 01 00      invoke-direct {v1, v0}, #22680 // Lt;->a(I)[B
+  0009 dex 1771754 file 1771794  0c 00                  move-result-object v0
+  000a dex 1771756 file 1771796  69 00 78 33            sput-object v0, #13176 // Lt;.a:[B
+  000c dex 1771760 file 1771800  0e 00                  return-void
+--- Lt;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[B   code@dex 1771324
+  0000 dex 1771340 file 1771380  f4 17 08 00            iget-object-quick v7, v1, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0002 dex 1771344 file 1771384  39 07 64 00            if-nez v7, +100 (->0066)
+  0004 dex 1771348 file 1771388  22 07 0a 0c            new-instance v7, #3082 // type Lorg/json/JSONObject;
+  0006 dex 1771352 file 1771392  70 10 63 58 07 00      invoke-direct {v7}, #22627 // Lorg/json/JSONObject;-><init>()V
+  0009 dex 1771358 file 1771398  1a 00 25 4f            const-string v0, #20261 // "mac"
+  000b dex 1771362 file 1771402  f8 30 2a 00 07 02      invoke-virtual-quick {v7, v0, v2}, vtable@42  [odex quick: vtable offset, NOT a method_id]
+  000e dex 1771368 file 1771408  1a 02 98 60            const-string v2, #24728 // "sn"
+  0010 dex 1771372 file 1771412  f8 30 2a 00 27 03      invoke-virtual-quick {v7, v2, v3}, vtable@42  [odex quick: vtable offset, NOT a method_id]
+  0013 dex 1771378 file 1771418  1a 02 69 62            const-string v2, #25193 // "time"
+  0015 dex 1771382 file 1771422  f8 30 2a 00 27 04      invoke-virtual-quick {v7, v2, v4}, vtable@42  [odex quick: vtable offset, NOT a method_id]
+  0018 dex 1771388 file 1771428  1a 02 4f 44            const-string v2, #17487 // "hwModel"
+  001a dex 1771392 file 1771432  f8 30 2a 00 27 05      invoke-virtual-quick {v7, v2, v5}, vtable@42  [odex quick: vtable offset, NOT a method_id]
+  001d dex 1771398 file 1771438  1a 02 d4 61            const-string v2, #25044 // "swVersion"
+  001f dex 1771402 file 1771442  f8 30 2a 00 27 06      invoke-virtual-quick {v7, v2, v6}, vtable@42  [odex quick: vtable offset, NOT a method_id]
+  0022 dex 1771408 file 1771448  62 02 95 1c            sget-object v2, #7317 // Lcom/duoqin/xiaoai/XiaoaiApp;.e:Ljava/lang/String;
+  0024 dex 1771412 file 1771452  71 10 f7 32 02 00      invoke-static {v2}, #13047 // Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+  0027 dex 1771418 file 1771458  0a 02                  move-result v2
+  0028 dex 1771420 file 1771460  39 02 09 00            if-nez v2, +9 (->0031)
+  002a dex 1771424 file 1771464  1a 02 3a 45            const-string v2, #17722 // "ip"
+  002c dex 1771428 file 1771468  62 03 95 1c            sget-object v3, #7317 // Lcom/duoqin/xiaoai/XiaoaiApp;.e:Ljava/lang/String;
+  002e dex 1771432 file 1771472  f8 30 2a 00 27 03      invoke-virtual-quick {v7, v2, v3}, vtable@42  [odex quick: vtable offset, NOT a method_id]
+  0031 dex 1771438 file 1771478  1a 02 49 2d            const-string v2, #11593 // "Xiaoai.RawMessage"
+  0033 dex 1771442 file 1771482  22 03 62 0b            new-instance v3, #2914 // type Ljava/lang/StringBuilder;
+  0035 dex 1771446 file 1771486  70 10 ae 55 03 00      invoke-direct {v3}, #21934 // Ljava/lang/StringBuilder;-><init>()V
+  0038 dex 1771452 file 1771492  1a 04 b7 3f            const-string v4, #16311 // "getLoginData: json = "
+  003a dex 1771456 file 1771496  f8 20 3b 00 43 00      invoke-virtual-quick {v3, v4}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  003d dex 1771462 file 1771502  f8 10 07 00 07 00      invoke-virtual-quick {v7}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  0040 dex 1771468 file 1771508  0c 04                  move-result-object v4
+  0041 dex 1771470 file 1771510  f8 20 3b 00 43 00      invoke-virtual-quick {v3, v4}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  0044 dex 1771476 file 1771516  f8 10 07 00 03 00      invoke-virtual-quick {v3}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  0047 dex 1771482 file 1771522  0c 03                  move-result-object v3
+  0048 dex 1771484 file 1771524  71 20 2f 33 32 00      invoke-static {v2, v3}, #13103 // Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+  004b dex 1771490 file 1771530  f8 10 07 00 07 00      invoke-virtual-quick {v7}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  004e dex 1771496 file 1771536  0c 02                  move-result-object v2
+  004f dex 1771498 file 1771538  1a 03 fa 29            const-string v3, #10746 // "UTF-8"
+  0051 dex 1771502 file 1771542  f8 20 1b 00 32 00      invoke-virtual-quick {v2, v3}, vtable@27  [odex quick: vtable offset, NOT a method_id]
+  0054 dex 1771508 file 1771548  0c 02                  move-result-object v2
+  0055 dex 1771510 file 1771550  71 10 c1 58 02 00      invoke-static {v2}, #22721 // Ly;->a([B)[B
+  0058 dex 1771516 file 1771556  0c 02                  move-result-object v2
+  0059 dex 1771518 file 1771558  12 13                  const/4 v3, #1
+  005a dex 1771520 file 1771560  12 04                  const/4 v4, #0
+  005b dex 1771522 file 1771562  70 40 99 58 31 24      invoke-direct {v1, v3, v4, v2}, #22681 // Lt;->a(II[B)[B
+  005e dex 1771528 file 1771568  0c 02                  move-result-object v2
+  005f dex 1771530 file 1771570  f7 12 08 00            iput-object-quick v2, v1, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0061 dex 1771534 file 1771574  28 05                  goto +5 (->0066)
+  0062 dex 1771536 file 1771576  0d 02                  move-exception v2
+  0063 dex 1771538 file 1771578  f8 10 13 00 02 00      invoke-virtual-quick {v2}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  0066 dex 1771544 file 1771584  f4 12 08 00            iget-object-quick v2, v1, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0068 dex 1771548 file 1771588  11 02                  return-object v2
+--- Lt;->a([BI)[B   code@dex 1771072
+  0000 dex 1771088 file 1771128  12 20                  const/4 v0, #2
+  0001 dex 1771090 file 1771130  70 40 99 58 01 23      invoke-direct {v1, v0, v3, v2}, #22681 // Lt;->a(II[B)[B
+  0004 dex 1771096 file 1771136  0c 02                  move-result-object v2
+  0005 dex 1771098 file 1771138  11 02                  return-object v2
+--- Lt;->b()[B   code@dex 1771584
+  0000 dex 1771600 file 1771640  f4 20 0c 00            iget-object-quick v0, v2, fieldoff@12  [odex quick: field offset, NOT a field_id]
+  0002 dex 1771604 file 1771644  39 00 10 00            if-nez v0, +16 (->0012)
+  0004 dex 1771608 file 1771648  1a 00 08 00            const-string v0, #8 // " "
+  0006 dex 1771612 file 1771652  f8 10 1a 00 00 00      invoke-virtual-quick {v0}, vtable@26  [odex quick: vtable offset, NOT a method_id]
+  0009 dex 1771618 file 1771658  0c 00                  move-result-object v0
+  000a dex 1771620 file 1771660  13 01 10 00            const/16 v1, #16
+  000c dex 1771624 file 1771664  f8 30 0c 00 02 01      invoke-virtual-quick {v2, v0, v1}, vtable@12  [odex quick: vtable offset, NOT a method_id]
+  000f dex 1771630 file 1771670  0c 00                  move-result-object v0
+  0010 dex 1771632 file 1771672  f7 20 0c 00            iput-object-quick v0, v2, fieldoff@12  [odex quick: field offset, NOT a field_id]
+  0012 dex 1771636 file 1771676  f4 20 0c 00            iget-object-quick v0, v2, fieldoff@12  [odex quick: field offset, NOT a field_id]
+  0014 dex 1771640 file 1771680  11 00                  return-object v0

@@ -1,0 +1,55 @@
+########## Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository$7;-><init>(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)V   code@dex 1210452 ##########
+  0000 dex 1210468 file 1210508  f7 01 08 00            iput-object-quick v1, v0, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0002 dex 1210472 file 1210512  f0 01                  unused-f0
+  0003 dex 1210474 file 1210514  67 55 00 00            sput v85, #0 // La$a$a;.a:Landroid/os/IBinder;
+  0005 dex 1210478 file 1210518  f1 00                  unused-f1
+########## Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository$7;->handleMessage(Landroid/os/Message;)Z   code@dex 1210216 ##########
+  0000 dex 1210232 file 1210272  f4 20 08 00            iget-object-quick v0, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0002 dex 1210236 file 1210276  71 10 60 3a 00 00      invoke-static {v0}, #14944 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->g(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)Ljava/net/Socket;
+  0005 dex 1210242 file 1210282  0c 00                  move-result-object v0
+  0006 dex 1210244 file 1210284  12 11                  const/4 v1, #1
+  0007 dex 1210246 file 1210286  38 00 51 00            if-eqz v0, +81 (->0058)
+  0009 dex 1210250 file 1210290  f4 20 08 00            iget-object-quick v0, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  000b dex 1210254 file 1210294  71 10 62 3a 00 00      invoke-static {v0}, #14946 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->h(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)Ljava/io/InputStream;
+  000e dex 1210260 file 1210300  0c 00                  move-result-object v0
+  000f dex 1210262 file 1210302  38 00 49 00            if-eqz v0, +73 (->0058)
+  0011 dex 1210266 file 1210306  f4 20 08 00            iget-object-quick v0, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0013 dex 1210270 file 1210310  71 10 63 3a 00 00      invoke-static {v0}, #14947 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->i(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)Ljava/io/OutputStream;
+  0016 dex 1210276 file 1210316  0c 00                  move-result-object v0
+  0017 dex 1210278 file 1210318  39 00 03 00            if-nez v0, +3 (->001a)
+  0019 dex 1210282 file 1210322  28 3f                  goto +63 (->0058)
+  001a dex 1210284 file 1210324  f2 33 30 00            iget-quick v3, v3, fieldoff@48  [odex quick: field offset, NOT a field_id]
+  001c dex 1210288 file 1210328  13 00 c8 00            const/16 v0, #200
+  001e dex 1210292 file 1210332  32 03 29 00            if-eq v3, v0, +41 (->0047)
+  0020 dex 1210296 file 1210336  2b 03 3e 00 00 00      packed-switch v3, +62 (->005e)
+  0023 dex 1210302 file 1210342  28 34                  goto +52 (->0057)
+  0024 dex 1210304 file 1210344  1a 03 4a 2d            const-string v3, #11594 // "Xiaoai.Repo"
+  0026 dex 1210308 file 1210348  1a 00 4d 43            const-string v0, #17229 // "handleMessage: ACTION_STOP_RECORDER"
+  0028 dex 1210312 file 1210352  71 20 37 33 03 00      invoke-static {v3, v0}, #13111 // Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+  002b dex 1210318 file 1210358  f4 23 08 00            iget-object-quick v3, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  002d dex 1210322 file 1210362  71 10 67 3a 03 00      invoke-static {v3}, #14951 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->k(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)Landroid/os/Handler;
+  0030 dex 1210328 file 1210368  0c 03                  move-result-object v3
+  0031 dex 1210330 file 1210370  12 00                  const/4 v0, #0
+  0032 dex 1210332 file 1210372  f8 20 20 00 03 00      invoke-virtual-quick {v3, v0}, vtable@32  [odex quick: vtable offset, NOT a method_id]
+  0035 dex 1210338 file 1210378  f4 23 08 00            iget-object-quick v3, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0037 dex 1210342 file 1210382  71 10 67 3a 03 00      invoke-static {v3}, #14951 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->k(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)Landroid/os/Handler;
+  003a dex 1210348 file 1210388  0c 03                  move-result-object v3
+  003b dex 1210350 file 1210390  13 00 67 00            const/16 v0, #103
+  003d dex 1210354 file 1210394  f8 20 24 00 03 00      invoke-virtual-quick {v3, v0}, vtable@36  [odex quick: vtable offset, NOT a method_id]
+  0040 dex 1210360 file 1210400  28 17                  goto +23 (->0057)
+  0041 dex 1210362 file 1210402  f4 23 08 00            iget-object-quick v3, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0043 dex 1210366 file 1210406  71 10 6a 3a 03 00      invoke-static {v3}, #14954 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->l(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)V
+  0046 dex 1210372 file 1210412  28 11                  goto +17 (->0057)
+  0047 dex 1210374 file 1210414  f4 23 08 00            iget-object-quick v3, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  0049 dex 1210378 file 1210418  f4 20 08 00            iget-object-quick v0, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  004b dex 1210382 file 1210422  71 10 6b 3a 00 00      invoke-static {v0}, #14955 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->m(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)Ljava/lang/String;
+  004e dex 1210388 file 1210428  0c 00                  move-result-object v0
+  004f dex 1210390 file 1210430  71 20 3e 3a 03 00      invoke-static {v3, v0}, #14910 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->a(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;Ljava/lang/String;)V
+  0052 dex 1210396 file 1210436  28 05                  goto +5 (->0057)
+  0053 dex 1210398 file 1210438  0d 03                  move-exception v3
+  0054 dex 1210400 file 1210440  f8 10 13 00 03 00      invoke-virtual-quick {v3}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  0057 dex 1210406 file 1210446  0f 01                  return v1
+  0058 dex 1210408 file 1210448  f4 23 08 00            iget-object-quick v3, v2, fieldoff@8  [odex quick: field offset, NOT a field_id]
+  005a dex 1210412 file 1210452  71 10 66 3a 03 00      invoke-static {v3}, #14950 // Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->j(Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;)V
+  005d dex 1210418 file 1210458  0f 01                  return v1
+  005e dex 1210420 file 1210460  00 01 02 00 68 00 00 00 21 00 00 00 04 00 00 00 packed-switch-payload        (size=8)

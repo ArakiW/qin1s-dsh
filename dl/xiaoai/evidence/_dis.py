@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+# usage: python _dis.py <code_off> [<code_off> ...]
+import sys, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+TOOLS = os.path.join(W, "exploit", "androidapp", "icon-lab", "odex_tools")
+sys.path.insert(0, TOOLS)
+from dexparse import Dex
+
+raw = open(os.path.join(HERE, "XiaoAi.odex"), "rb").read()
+d = Dex(raw, "XiaoAi.odex")
+want = set(int(x, 0) for x in sys.argv[1:])
+for cd in d.class_defs():
+    cn = d.type(cd["class_idx"])
+    data = d._class_data(cd["class_data_off"])
+    for key in ("direct_methods", "virtual_methods"):
+        for m in data[key]:
+            if not m["code_off"] or m["code_off"] not in want:
+                continue
+            sig = d.method(m["method_idx"])["sig"]
+            print("########## %s   code@dex %d ##########" % (sig, m["code_off"]))
+            ci, lines = d.disasm(m["code_off"])
+            for (cu, dodex, dofile, cuhex, rawb, text) in lines:
+                print("  %s dex %7d file %7d  %-22s %s" % (cuhex, dodex, dofile, rawb, text))
+            print()

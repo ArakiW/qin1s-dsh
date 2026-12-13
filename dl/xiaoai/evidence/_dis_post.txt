@@ -1,0 +1,195 @@
+########## Lcom/duoqin/xiaoai/repo/remote/XiaoaiRepository;->b(Ljava/lang/String;ILjava/lang/String;)V   code@dex 1226652 ##########
+  0000 dex 1226668 file 1226708  22 00 0a 0c            new-instance v0, #3082 // type Lorg/json/JSONObject;
+  0002 dex 1226672 file 1226712  70 10 63 58 00 00      invoke-direct {v0}, #22627 // Lorg/json/JSONObject;-><init>()V
+  0005 dex 1226678 file 1226718  1a 01 ad 51            const-string v1, #20909 // "offset"
+  0007 dex 1226682 file 1226722  f8 30 28 00 10 05      invoke-virtual-quick {v0, v1, v5}, vtable@40  [odex quick: vtable offset, NOT a method_id]
+  000a dex 1226688 file 1226728  1a 05 ad 58            const-string v5, #22701 // "request_id"
+  000c dex 1226692 file 1226732  f8 30 2a 00 50 06      invoke-virtual-quick {v0, v5, v6}, vtable@42  [odex quick: vtable offset, NOT a method_id]
+  000f dex 1226698 file 1226738  1a 05 4a 2d            const-string v5, #11594 // "Xiaoai.Repo"
+  0011 dex 1226702 file 1226742  22 06 62 0b            new-instance v6, #2914 // type Ljava/lang/StringBuilder;
+  0013 dex 1226706 file 1226746  70 10 ae 55 06 00      invoke-direct {v6}, #21934 // Ljava/lang/StringBuilder;-><init>()V
+  0016 dex 1226712 file 1226752  1a 01 46 43            const-string v1, #17222 // "handleLoadMore: json = "
+  0018 dex 1226716 file 1226756  f8 20 3b 00 16 00      invoke-virtual-quick {v6, v1}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  001b dex 1226722 file 1226762  f8 10 07 00 00 00      invoke-virtual-quick {v0}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  001e dex 1226728 file 1226768  0c 01                  move-result-object v1
+  001f dex 1226730 file 1226770  f8 20 3b 00 16 00      invoke-virtual-quick {v6, v1}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  0022 dex 1226736 file 1226776  f8 10 07 00 06 00      invoke-virtual-quick {v6}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  0025 dex 1226742 file 1226782  0c 06                  move-result-object v6
+  0026 dex 1226744 file 1226784  71 20 2f 33 65 00      invoke-static {v5, v6}, #13103 // Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+  0029 dex 1226750 file 1226790  f8 10 07 00 00 00      invoke-virtual-quick {v0}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  002c dex 1226756 file 1226796  0c 05                  move-result-object v5
+  002d dex 1226758 file 1226798  1a 06 fa 29            const-string v6, #10746 // "UTF-8"
+  002f dex 1226762 file 1226802  f8 20 1b 00 65 00      invoke-virtual-quick {v5, v6}, vtable@27  [odex quick: vtable offset, NOT a method_id]
+  0032 dex 1226768 file 1226808  0c 05                  move-result-object v5
+  0033 dex 1226770 file 1226810  71 10 c1 58 05 00      invoke-static {v5}, #22721 // Ly;->a([B)[B
+  0036 dex 1226776 file 1226816  0c 05                  move-result-object v5
+  0037 dex 1226778 file 1226818  22 06 8a 0b            new-instance v6, #2954 // type Ljava/net/URL;
+  0039 dex 1226782 file 1226822  22 00 62 0b            new-instance v0, #2914 // type Ljava/lang/StringBuilder;
+  003b dex 1226786 file 1226826  70 10 ae 55 00 00      invoke-direct {v0}, #21934 // Ljava/lang/StringBuilder;-><init>()V
+  003e dex 1226792 file 1226832  1a 01 3f 44            const-string v1, #17471 // "http://service.duoqin.com/rest/loadMore?sid="
+  0040 dex 1226796 file 1226836  f8 20 3b 00 10 00      invoke-virtual-quick {v0, v1}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  0043 dex 1226802 file 1226842  f8 20 3b 00 40 00      invoke-virtual-quick {v0, v4}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  0046 dex 1226808 file 1226848  1a 04 2e 01            const-string v4, #302 // "&did="
+  0048 dex 1226812 file 1226852  f8 20 3b 00 40 00      invoke-virtual-quick {v0, v4}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  004b dex 1226818 file 1226858  62 04 90 01            sget-object v4, #400 // Landroid/os/Build;.SERIAL:Ljava/lang/String;
+  004d dex 1226822 file 1226862  f8 20 3b 00 40 00      invoke-virtual-quick {v0, v4}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  0050 dex 1226828 file 1226868  1a 04 2d 01            const-string v4, #301 // "&deviceType=C6"
+  0052 dex 1226832 file 1226872  f8 20 3b 00 40 00      invoke-virtual-quick {v0, v4}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  0055 dex 1226838 file 1226878  f8 10 07 00 00 00      invoke-virtual-quick {v0}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  0058 dex 1226844 file 1226884  0c 04                  move-result-object v4
+  0059 dex 1226846 file 1226886  70 20 2d 56 46 00      invoke-direct {v6, v4}, #22061 // Ljava/net/URL;-><init>(Ljava/lang/String;)V
+  005c dex 1226852 file 1226892  1a 04 4a 2d            const-string v4, #11594 // "Xiaoai.Repo"
+  005e dex 1226856 file 1226896  22 00 62 0b            new-instance v0, #2914 // type Ljava/lang/StringBuilder;
+  0060 dex 1226860 file 1226900  70 10 ae 55 00 00      invoke-direct {v0}, #21934 // Ljava/lang/StringBuilder;-><init>()V
+  0063 dex 1226866 file 1226906  1a 01 44 43            const-string v1, #17220 // "handleLoadMore url = "
+  0065 dex 1226870 file 1226910  f8 20 3b 00 10 00      invoke-virtual-quick {v0, v1}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  0068 dex 1226876 file 1226916  f8 10 07 00 06 00      invoke-virtual-quick {v6}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  006b dex 1226882 file 1226922  0c 01                  move-result-object v1
+  006c dex 1226884 file 1226924  f8 20 3b 00 10 00      invoke-virtual-quick {v0, v1}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  006f dex 1226890 file 1226930  f8 10 07 00 00 00      invoke-virtual-quick {v0}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  0072 dex 1226896 file 1226936  0c 00                  move-result-object v0
+  0073 dex 1226898 file 1226938  71 20 2f 33 04 00      invoke-static {v4, v0}, #13103 // Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+  0076 dex 1226904 file 1226944  f8 10 19 00 06 00      invoke-virtual-quick {v6}, vtable@25  [odex quick: vtable offset, NOT a method_id]
+  0079 dex 1226910 file 1226950  0c 04                  move-result-object v4
+  007a dex 1226912 file 1226952  1f 04 7d 0b            check-cast v4, #2941 // type Ljava/net/HttpURLConnection;
+  007c dex 1226916 file 1226956  12 06                  const/4 v6, #0
+  007d dex 1226918 file 1226958  f8 20 2d 00 64 00      invoke-virtual-quick {v4, v6}, vtable@45  [odex quick: vtable offset, NOT a method_id]
+  0080 dex 1226924 file 1226964  12 10                  const/4 v0, #1
+  0081 dex 1226926 file 1226966  f8 20 2c 00 04 00      invoke-virtual-quick {v4, v0}, vtable@44  [odex quick: vtable offset, NOT a method_id]
+  0084 dex 1226932 file 1226972  f8 20 31 00 64 00      invoke-virtual-quick {v4, v6}, vtable@49  [odex quick: vtable offset, NOT a method_id]
+  0087 dex 1226938 file 1226978  1a 00 c8 21            const-string v0, #8648 // "POST"
+  0089 dex 1226942 file 1226982  f8 20 3c 00 04 00      invoke-virtual-quick {v4, v0}, vtable@60  [odex quick: vtable offset, NOT a method_id]
+  008c dex 1226948 file 1226988  1a 00 76 09            const-string v0, #2422 // "Content-Type"
+  008e dex 1226952 file 1226992  1a 01 0d 32            const-string v1, #12813 // "application/octet-stream"
+  0090 dex 1226956 file 1226996  f8 30 30 00 04 01      invoke-virtual-quick {v4, v0, v1}, vtable@48  [odex quick: vtable offset, NOT a method_id]
+  0093 dex 1226962 file 1227002  1a 00 77 09            const-string v0, #2423 // "Content-length"
+  0095 dex 1226966 file 1227006  22 01 62 0b            new-instance v1, #2914 // type Ljava/lang/StringBuilder;
+  0097 dex 1226970 file 1227010  70 10 ae 55 01 00      invoke-direct {v1}, #21934 // Ljava/lang/StringBuilder;-><init>()V
+  009a dex 1226976 file 1227016  1a 02 00 00            const-string v2, #0 // ""
+  009c dex 1226980 file 1227020  f8 20 3b 00 21 00      invoke-virtual-quick {v1, v2}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  009f dex 1226986 file 1227026  21 52                  array-length v2, v5
+  00a0 dex 1226988 file 1227028  f8 20 36 00 21 00      invoke-virtual-quick {v1, v2}, vtable@54  [odex quick: vtable offset, NOT a method_id]
+  00a3 dex 1226994 file 1227034  f8 10 07 00 01 00      invoke-virtual-quick {v1}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  00a6 dex 1227000 file 1227040  0c 01                  move-result-object v1
+  00a7 dex 1227002 file 1227042  f8 30 30 00 04 01      invoke-virtual-quick {v4, v0, v1}, vtable@48  [odex quick: vtable offset, NOT a method_id]
+  00aa dex 1227008 file 1227048  f8 10 22 00 04 00      invoke-virtual-quick {v4}, vtable@34  [odex quick: vtable offset, NOT a method_id]
+  00ad dex 1227014 file 1227054  0c 00                  move-result-object v0
+  00ae dex 1227016 file 1227056  f8 20 0f 00 50 00      invoke-virtual-quick {v0, v5}, vtable@15  [odex quick: vtable offset, NOT a method_id]
+  00b1 dex 1227022 file 1227062  f8 10 0d 00 00 00      invoke-virtual-quick {v0}, vtable@13  [odex quick: vtable offset, NOT a method_id]
+  00b4 dex 1227028 file 1227068  f8 10 0c 00 00 00      invoke-virtual-quick {v0}, vtable@12  [odex quick: vtable offset, NOT a method_id]
+  00b7 dex 1227034 file 1227074  1a 05 4a 2d            const-string v5, #11594 // "Xiaoai.Repo"
+  00b9 dex 1227038 file 1227078  1a 00 45 43            const-string v0, #17221 // "handleLoadMore write finish"
+  00bb dex 1227042 file 1227082  71 20 2f 33 05 00      invoke-static {v5, v0}, #13103 // Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+  00be dex 1227048 file 1227088  22 05 62 0b            new-instance v5, #2914 // type Ljava/lang/StringBuilder;
+  00c0 dex 1227052 file 1227092  70 10 ae 55 05 00      invoke-direct {v5}, #21934 // Ljava/lang/StringBuilder;-><init>()V
+  00c3 dex 1227058 file 1227098  22 00 20 0b            new-instance v0, #2848 // type Ljava/io/BufferedReader;
+  00c5 dex 1227062 file 1227102  22 01 2e 0b            new-instance v1, #2862 // type Ljava/io/InputStreamReader;
+  00c7 dex 1227066 file 1227106  f8 10 20 00 04 00      invoke-virtual-quick {v4}, vtable@32  [odex quick: vtable offset, NOT a method_id]
+  00ca dex 1227072 file 1227112  0c 02                  move-result-object v2
+  00cb dex 1227074 file 1227114  70 20 cb 54 21 00      invoke-direct {v1, v2}, #21707 // Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
+  00ce dex 1227080 file 1227120  70 20 72 54 10 00      invoke-direct {v0, v1}, #21618 // Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+  00d1 dex 1227086 file 1227126  f8 10 16 00 00 00      invoke-virtual-quick {v0}, vtable@22  [odex quick: vtable offset, NOT a method_id]
+  00d4 dex 1227092 file 1227132  0c 01                  move-result-object v1
+  00d5 dex 1227094 file 1227134  38 01 0b 00            if-eqz v1, +11 (->00e0)
+  00d7 dex 1227098 file 1227138  f8 20 3b 00 15 00      invoke-virtual-quick {v5, v1}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  00da dex 1227104 file 1227144  1a 01 01 00            const-string v1, #1 // "
+"
+  00dc dex 1227108 file 1227148  f8 20 3b 00 15 00      invoke-virtual-quick {v5, v1}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  00df dex 1227114 file 1227154  28 f2                  goto -14 (->00d1)
+  00e0 dex 1227116 file 1227156  f8 10 0b 00 00 00      invoke-virtual-quick {v0}, vtable@11  [odex quick: vtable offset, NOT a method_id]
+  00e3 dex 1227122 file 1227162  22 00 0a 0c            new-instance v0, #3082 // type Lorg/json/JSONObject;
+  00e5 dex 1227126 file 1227166  f8 10 07 00 05 00      invoke-virtual-quick {v5}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  00e8 dex 1227132 file 1227172  0c 01                  move-result-object v1
+  00e9 dex 1227134 file 1227174  70 20 64 58 10 00      invoke-direct {v0, v1}, #22628 // Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+  00ec dex 1227140 file 1227180  1a 01 ec 31            const-string v1, #12780 // "answer"
+  00ee dex 1227144 file 1227184  f8 20 15 00 10 00      invoke-virtual-quick {v0, v1}, vtable@21  [odex quick: vtable offset, NOT a method_id]
+  00f1 dex 1227150 file 1227190  0a 01                  move-result v1
+  00f2 dex 1227152 file 1227192  38 01 52 00            if-eqz v1, +82 (->0144)
+  00f4 dex 1227156 file 1227196  1a 01 ec 31            const-string v1, #12780 // "answer"
+  00f6 dex 1227160 file 1227200  f8 20 12 00 10 00      invoke-virtual-quick {v0, v1}, vtable@18  [odex quick: vtable offset, NOT a method_id]
+  00f9 dex 1227166 file 1227206  0c 00                  move-result-object v0
+  00fa dex 1227168 file 1227208  1a 01 8a 38            const-string v1, #14474 // "directive"
+  00fc dex 1227172 file 1227212  f8 20 15 00 10 00      invoke-virtual-quick {v0, v1}, vtable@21  [odex quick: vtable offset, NOT a method_id]
+  00ff dex 1227178 file 1227218  0a 01                  move-result v1
+  0100 dex 1227180 file 1227220  38 01 44 00            if-eqz v1, +68 (->0144)
+  0102 dex 1227184 file 1227224  1a 01 8a 38            const-string v1, #14474 // "directive"
+  0104 dex 1227188 file 1227228  f8 20 12 00 10 00      invoke-virtual-quick {v0, v1}, vtable@18  [odex quick: vtable offset, NOT a method_id]
+  0107 dex 1227194 file 1227234  0c 00                  move-result-object v0
+  0108 dex 1227196 file 1227236  1a 01 eb 46            const-string v1, #18155 // "items"
+  010a dex 1227200 file 1227240  f8 20 15 00 10 00      invoke-virtual-quick {v0, v1}, vtable@21  [odex quick: vtable offset, NOT a method_id]
+  010d dex 1227206 file 1227246  0a 01                  move-result v1
+  010e dex 1227208 file 1227248  38 01 36 00            if-eqz v1, +54 (->0144)
+  0110 dex 1227212 file 1227252  1a 01 eb 46            const-string v1, #18155 // "items"
+  0112 dex 1227216 file 1227256  f8 20 11 00 10 00      invoke-virtual-quick {v0, v1}, vtable@17  [odex quick: vtable offset, NOT a method_id]
+  0115 dex 1227222 file 1227262  0c 00                  move-result-object v0
+  0116 dex 1227224 file 1227264  f8 10 15 00 00 00      invoke-virtual-quick {v0}, vtable@21  [odex quick: vtable offset, NOT a method_id]
+  0119 dex 1227230 file 1227270  0a 01                  move-result v1
+  011a dex 1227232 file 1227272  3d 01 29 00            if-lez v1, +41 (->0143)
+  011c dex 1227236 file 1227276  f4 32 34 00            iget-object-quick v2, v3, fieldoff@52  [odex quick: field offset, NOT a field_id]
+  011e dex 1227240 file 1227280  20 22 1d 0b            instance-of v2, v2, #2845 // type Lj;
+  0120 dex 1227244 file 1227284  38 02 10 00            if-eqz v2, +16 (->0130)
+  0122 dex 1227248 file 1227288  f4 32 34 00            iget-object-quick v2, v3, fieldoff@52  [odex quick: field offset, NOT a field_id]
+  0124 dex 1227252 file 1227292  1f 02 1d 0b            check-cast v2, #2845 // type Lj;
+  0126 dex 1227256 file 1227296  f8 40 0d 00 62 01      invoke-virtual-quick {v2, v6, v1, v0}, vtable@13  [odex quick: vtable offset, NOT a method_id]
+  0129 dex 1227262 file 1227302  0c 06                  move-result-object v6
+  012a dex 1227264 file 1227304  f4 30 68 00            iget-object-quick v0, v3, fieldoff@104  [odex quick: field offset, NOT a field_id]
+  012c dex 1227268 file 1227308  f8 20 15 00 60 00      invoke-virtual-quick {v0, v6}, vtable@21  [odex quick: vtable offset, NOT a method_id]
+  012f dex 1227274 file 1227314  28 14                  goto +20 (->0143)
+  0130 dex 1227276 file 1227316  f4 32 34 00            iget-object-quick v2, v3, fieldoff@52  [odex quick: field offset, NOT a field_id]
+  0132 dex 1227280 file 1227320  20 22 f2 0b            instance-of v2, v2, #3058 // type Lm;
+  0134 dex 1227284 file 1227324  38 02 0f 00            if-eqz v2, +15 (->0143)
+  0136 dex 1227288 file 1227328  f4 32 34 00            iget-object-quick v2, v3, fieldoff@52  [odex quick: field offset, NOT a field_id]
+  0138 dex 1227292 file 1227332  1f 02 f2 0b            check-cast v2, #3058 // type Lm;
+  013a dex 1227296 file 1227336  f8 40 0d 00 62 01      invoke-virtual-quick {v2, v6, v1, v0}, vtable@13  [odex quick: vtable offset, NOT a method_id]
+  013d dex 1227302 file 1227342  0c 06                  move-result-object v6
+  013e dex 1227304 file 1227344  f4 30 68 00            iget-object-quick v0, v3, fieldoff@104  [odex quick: field offset, NOT a field_id]
+  0140 dex 1227308 file 1227348  f8 20 15 00 60 00      invoke-virtual-quick {v0, v6}, vtable@21  [odex quick: vtable offset, NOT a method_id]
+  0143 dex 1227314 file 1227354  01 16                  move v6, v1
+  0144 dex 1227316 file 1227356  39 06 0e 00            if-nez v6, +14 (->0152)
+  0146 dex 1227320 file 1227360  1a 06 4a 2d            const-string v6, #11594 // "Xiaoai.Repo"
+  0148 dex 1227324 file 1227364  1a 00 47 43            const-string v0, #17223 // "handleLoadMore: len = 0"
+  014a dex 1227328 file 1227368  71 20 2f 33 06 00      invoke-static {v6, v0}, #13103 // Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+  014d dex 1227334 file 1227374  f4 36 68 00            iget-object-quick v6, v3, fieldoff@104  [odex quick: field offset, NOT a field_id]
+  014f dex 1227338 file 1227378  f8 10 2d 00 06 00      invoke-virtual-quick {v6}, vtable@45  [odex quick: vtable offset, NOT a method_id]
+  0152 dex 1227344 file 1227384  1a 06 4a 2d            const-string v6, #11594 // "Xiaoai.Repo"
+  0154 dex 1227348 file 1227388  22 00 62 0b            new-instance v0, #2914 // type Ljava/lang/StringBuilder;
+  0156 dex 1227352 file 1227392  70 10 ae 55 00 00      invoke-direct {v0}, #21934 // Ljava/lang/StringBuilder;-><init>()V
+  0159 dex 1227358 file 1227398  1a 01 48 43            const-string v1, #17224 // "handleLoadMore: result = "
+  015b dex 1227362 file 1227402  f8 20 3b 00 10 00      invoke-virtual-quick {v0, v1}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  015e dex 1227368 file 1227408  f8 10 07 00 05 00      invoke-virtual-quick {v5}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  0161 dex 1227374 file 1227414  0c 05                  move-result-object v5
+  0162 dex 1227376 file 1227416  f8 20 3b 00 50 00      invoke-virtual-quick {v0, v5}, vtable@59  [odex quick: vtable offset, NOT a method_id]
+  0165 dex 1227382 file 1227422  f8 10 07 00 00 00      invoke-virtual-quick {v0}, vtable@7  [odex quick: vtable offset, NOT a method_id]
+  0168 dex 1227388 file 1227428  0c 05                  move-result-object v5
+  0169 dex 1227390 file 1227430  71 20 2f 33 56 00      invoke-static {v6, v5}, #13103 // Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+  016c dex 1227396 file 1227436  f8 10 32 00 04 00      invoke-virtual-quick {v4}, vtable@50  [odex quick: vtable offset, NOT a method_id]
+  016f dex 1227402 file 1227442  28 2d                  goto +45 (->019c)
+  0170 dex 1227404 file 1227444  0d 04                  move-exception v4
+  0171 dex 1227406 file 1227446  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  0174 dex 1227412 file 1227452  28 28                  goto +40 (->019c)
+  0175 dex 1227414 file 1227454  0d 04                  move-exception v4
+  0176 dex 1227416 file 1227456  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  0179 dex 1227422 file 1227462  28 23                  goto +35 (->019c)
+  017a dex 1227424 file 1227464  0d 04                  move-exception v4
+  017b dex 1227426 file 1227466  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  017e dex 1227432 file 1227472  28 1e                  goto +30 (->019c)
+  017f dex 1227434 file 1227474  0d 04                  move-exception v4
+  0180 dex 1227436 file 1227476  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  0183 dex 1227442 file 1227482  28 19                  goto +25 (->019c)
+  0184 dex 1227444 file 1227484  0d 04                  move-exception v4
+  0185 dex 1227446 file 1227486  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  0188 dex 1227452 file 1227492  28 14                  goto +20 (->019c)
+  0189 dex 1227454 file 1227494  0d 04                  move-exception v4
+  018a dex 1227456 file 1227496  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  018d dex 1227462 file 1227502  28 0f                  goto +15 (->019c)
+  018e dex 1227464 file 1227504  0d 04                  move-exception v4
+  018f dex 1227466 file 1227506  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  0192 dex 1227472 file 1227512  28 0a                  goto +10 (->019c)
+  0193 dex 1227474 file 1227514  0d 04                  move-exception v4
+  0194 dex 1227476 file 1227516  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  0197 dex 1227482 file 1227522  28 05                  goto +5 (->019c)
+  0198 dex 1227484 file 1227524  0d 04                  move-exception v4
+  0199 dex 1227486 file 1227526  f8 10 13 00 04 00      invoke-virtual-quick {v4}, vtable@19  [odex quick: vtable offset, NOT a method_id]
+  019c dex 1227492 file 1227532  f4 34 68 00            iget-object-quick v4, v3, fieldoff@104  [odex quick: field offset, NOT a field_id]
+  019e dex 1227496 file 1227536  f8 10 2a 00 04 00      invoke-virtual-quick {v4}, vtable@42  [odex quick: vtable offset, NOT a method_id]
+  01a1 dex 1227502 file 1227542  0e 00                  return-void

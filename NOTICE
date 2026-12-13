@@ -1,0 +1,37 @@
+qin1s-dsh
+Copyright (c) 2026 ArakiW
+
+This product includes software developed as part of the qin1s-dsh project.
+
+================================================================================
+Third-party components
+================================================================================
+
+1. Mozilla CA Root Certificate bundle
+   Files: exploit/androidapp/deps/mozilla-ca/assets/mozilla-ca/cacert.pem
+          exploit/dshlite/cacert.pem
+   License: Mozilla Public License 2.0 (MPL-2.0)
+   A copy is distributed alongside the bundle at
+   exploit/androidapp/deps/mozilla-ca/assets/mozilla-ca/LICENSE-MPL-2.0.txt
+   and at exploit/dshlite/LICENSE-MPL-2.0.txt.
+   The bundle is redistributed unmodified. It is required because the CA roots
+   shipped with Android 4.4 are too old for modern TLS endpoints.
+
+2. conscrypt-android 2.5.3
+   Used by the Android build as a TLS provider.
+   License: Apache License 2.0
+   The prebuilt AAR is NOT redistributed in this repository. The build script
+   expects it under exploit/androidapp/deps/ if it is required for your build.
+
+================================================================================
+Not redistributed
+================================================================================
+
+No original vendor binaries are included in this repository. That covers the
+stock XiaoAi APK and its odex, the stock firmware images, the stock APKs used
+for analysis, and any prebuilt executables produced from them.
+
+The reverse-engineering outputs under dl/xiaoai/evidence/ are derived from those
+binaries and are included deliberately, because they document the protocol
+work. The AES key and IV quoted in the documentation are constants that already
+exist in cleartext in the vendor application's own string pool.

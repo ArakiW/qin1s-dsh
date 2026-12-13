@@ -1,0 +1,44 @@
+# 构建产物
+build/
+gen/
+*.apk
+*.aab
+*.odex
+*.dex
+*.aar
+*.jar
+*.class
+*.so
+*.dll
+*.exe
+*.bin
+*.img
+
+# 签名材料与本地凭据（绝不入库）
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.cer
+*.crt
+*.key
+*.conf
+.env
+dshlite.*.conf
+
+# 日志、缓存与临时产物
+*.log
+*.err
+*.out
+*.bak
+*.part
+*.orig
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.idea/
+.vscode/
+*.swp

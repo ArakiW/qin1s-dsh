@@ -1,0 +1,15 @@
+# 统一 LF：Windows clone 后 .sh / .ps1 带 CR 会直接跑不起来
+* text=auto eol=lf
+
+# 二进制资源不参与换行转换
+*.png binary
+*.wav binary
+*.apk binary
+*.dex binary
+*.odex binary
+*.so binary
+*.jar binary
+*.aar binary
+*.class binary
+*.pdf binary
+*.zip binary
